@@ -79,7 +79,7 @@ body{
     list-style-type: none;
 }
 #bookmarkListUI li{
-    background-color:rgb(217, 221, 220) ;
+    background-color:rgb(233, 237, 236) ;
     padding: 10px;
     border-radius: 5px;
     
@@ -91,9 +91,11 @@ body{
 }
 
 .list-item button{
-    background-color: rgb(146, 29, 9);
+    background-color: rgb(172, 40, 16);
     color: white;
-    padding: 2px;
+    padding: 4px;
     border-color: brown;
     border-radius: 5px;
+    margin-left: 0.4rem;
 }
+
