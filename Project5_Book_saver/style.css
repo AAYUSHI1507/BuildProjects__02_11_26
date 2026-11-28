@@ -71,3 +71,29 @@ body{
 }
 
 /* Savors list */
+.bookmarkListContainer{
+    width: 100%;
+    
+}
+.bookmarkListContainer ul{
+    list-style-type: none;
+}
+#bookmarkListUI li{
+    background-color:rgb(217, 221, 220) ;
+    padding: 10px;
+    border-radius: 5px;
+    
+}
+.list-item{
+    display: flex;
+    justify-content: space-between;
+    color:rgb(23, 186, 104) ;
+}
+
+.list-item button{
+    background-color: rgb(146, 29, 9);
+    color: white;
+    padding: 2px;
+    border-color: brown;
+    border-radius: 5px;
+}
