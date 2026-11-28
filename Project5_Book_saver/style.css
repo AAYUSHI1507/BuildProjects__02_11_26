@@ -82,12 +82,18 @@ body{
     background-color:rgb(233, 237, 236) ;
     padding: 10px;
     border-radius: 5px;
-    
+    margin-bottom: 0.2rem;
 }
 .list-item{
     display: flex;
     justify-content: space-between;
     color:rgb(23, 186, 104) ;
+    margin: 5px;
+}
+
+.list-item a{
+    text-decoration: none;
+    color: rgb(23, 186, 104) ;
 }
 
 .list-item button{
