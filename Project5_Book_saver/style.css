@@ -83,12 +83,14 @@ body{
     padding: 10px;
     border-radius: 5px;
     margin-bottom: 0.2rem;
+    border: 1px solid rgb(141, 157, 172);
 }
 .list-item{
     display: flex;
     justify-content: space-between;
     color:rgb(23, 186, 104) ;
     margin: 5px;
+    
 }
 
 .list-item a{
