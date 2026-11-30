@@ -1,0 +1,79 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(226, 228, 230);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+.container{
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    max-width: 450px;
+    min-width: 350px;
+}
+.container h2{
+    text-align: center;
+}
+
+#register-form{
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.form-group input{
+    padding: 5px;
+}
+
+.form-group small{
+    color: darkred;
+    font-weight: 600;
+    font-size: 0.6rem;
+    opacity:0;
+}
+
+.success{
+    border-color: green;
+    border: 1.5px solid;
+    background-color: aquamarine;
+}
+
+#form-submit{
+    background-color: rgb(67, 170, 244);
+    color: aliceblue;
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+#form-submit:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+#form-submit:active{
+    transform: translateY(3px);
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+
+/* test purpose need to be deleted */
+.small{
+    opacity: 0;
+}
