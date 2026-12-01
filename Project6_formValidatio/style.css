@@ -49,10 +49,14 @@ body{
     opacity:0;
 }
 
-.success{
-    border-color: green;
-    border: 1.5px solid;
-    background-color: aquamarine;
+.form-group input.success{
+    border: 2px solid green;
+    outline: none;
+}
+
+.form-group input.error{
+    border: 2px solid darkred;
+    outline: none;
 }
 
 #form-submit{
@@ -71,9 +75,4 @@ body{
 #form-submit:active{
     transform: translateY(3px);
     /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
-}
-
-/* test purpose need to be deleted */
-.small{
-    opacity: 0;
 }

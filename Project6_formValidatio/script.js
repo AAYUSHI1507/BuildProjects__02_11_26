@@ -1,99 +1,104 @@
-let registerForm = document.getElementById('register-form');
+const registerForm = document.getElementById('register-form');
+const usernameInp = document.getElementById('username');
+const emailInp = document.getElementById('email');
+const passwordInp = document.getElementById('password');
+const confirmPassInp = document.getElementById('confirmPassword');
 
-let emailInp = document.getElementById('email');
-
-let usernameInp = document.getElementById('username');
-
-let passwordInp = document.getElementById('password');
-
-let confirmPassInp = document.getElementById('confirmPassword');
-
-let submitBtn = document.getElementById('form-submit');
-
-// use this to get the validations on the form in small tag : let smallth = document.getElementById('password').nextElementSibling;
+const LABELS = {
+    username: 'Username',
+    email: 'Email',
+    password: 'Password',
+    confirmPassword: 'Confirm password',
+};
 
 registerForm.addEventListener('submit', registerAndValidateFormDetails);
 
 function registerAndValidateFormDetails(eve) {
-
     eve.preventDefault();
-    let isRequiredValid = checkRequired([usernameInp, emailInp, passwordInp, confirmPassInp]);
-    console.log(isRequiredValid)
-    let isformValid = isRequiredValid;
-    console.log(isformValid)
-    if (isformValid) {
-        let isUserNameValid = checkLength(usernameInp, 3, 20);
 
-        let isPasswordValid = checkLength(passwordInp, 6, 20);
+    // Run every validation so all fields get feedback at once.
+    const results = [
+        validateUsername(),
+        validateEmail(),
+        validatePassword(),
+        validateConfirmPassword(),
+    ];
 
-        let isEmailFormatCorrect = checkEmailFormat(emailInp)
-
-        console.log('is password: ')
-        console.log(isPasswordValid);
-
-
+    if (results.every(Boolean)) {
+        alert('Successfully Registered.');
     }
-    // registerForm.reset();
 }
 
-function checkRequired(inputarray) {
-    let resultArr = [];
-    // console.log(inputarray)
-    inputarray.forEach(element => {
-        if (element.value.trim() === "") {
-            element.nextElementSibling.textContent = `This ${element.name} is required`;
-            element.nextElementSibling.style.opacity = 1;
-            resultArr.push(false);
+function validateUsername() {
+    return checkRequired(usernameInp) && checkLength(usernameInp, 3, 20) && showSuccess(usernameInp);
+}
 
-        } else {
-            element.nextElementSibling.style.opacity = 0;
-            resultArr.push(true);
-        }
-    });
+function validateEmail() {
+    return checkRequired(emailInp) && checkEmailFormat(emailInp) && showSuccess(emailInp);
+}
 
-    if (resultArr.includes(false)) {
+function validatePassword() {
+    return checkRequired(passwordInp) && checkLength(passwordInp, 6, 20) && showSuccess(passwordInp);
+}
+
+function validateConfirmPassword() {
+    return checkRequired(confirmPassInp) && checkPasswordsMatch(passwordInp, confirmPassInp) && showSuccess(confirmPassInp);
+}
+
+function checkRequired(input) {
+    if (getValue(input) === '') {
+        showError(input, `${LABELS[input.name]} is required`);
         return false;
     }
-    return true
+    return true;
 }
 
 function checkLength(input, min, max) {
-    console.log('In method');
-    if (input.value.trim().length < min) {
-        console.log('In method');
-        showErrors(input, `${input.name} must have minimum ${min} chars`)
-        return true;
-    } else if (input.value.trim().length> max) {
-        showErrors(input, `${input.name} can have maximum ${max} chars`)
-        return false;
-    } else {
-        input.nextElementSibling.style.opacity = 0;
+    const length = getValue(input).length;
+    if (length < min) {
+        showError(input, `${LABELS[input.name]} must have at least ${min} characters`);
         return false;
     }
+    if (length > max) {
+        showError(input, `${LABELS[input.name]} can have at most ${max} characters`);
+        return false;
+    }
+    return true;
 }
 
-function showErrors(input, message) {
-    input.nextElementSibling.textContent = message;
-    input.nextElementSibling.style.opacity = 1;
-}
-
-function checkEmailFormat(email) {
-    // Email regex that covers most common email formats
+function checkEmailFormat(input) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (emailRegex.test(email.value.trim())) {
-        console.log('email in emailformat '+ email);
-        emailInp.classList.add('.form-group .success');
-        showSuccess(email);
-        return true;
-    } else {
-        showErrors(email, "Email is not valid");
+    if (!emailRegex.test(getValue(input))) {
+        showError(input, 'Email is not valid');
         return false;
     }
+    return true;
 }
 
-function showSuccess(email) {
-    
-    email.classList.add('.form-group .success');
-    console.log('showed email success message');
+function checkPasswordsMatch(password, confirmPassword) {
+    if (password.value !== confirmPassword.value) {
+        showError(confirmPassword, 'Password and confirm password do not match');
+        return false;
+    }
+    return true;
+}
 
+// Passwords are not trimmed: spaces may be intentional.
+function getValue(input) {
+    return input.type === 'password' ? input.value : input.value.trim();
+}
+
+function showError(input, message) {
+    input.classList.remove('success');
+    input.classList.add('error');
+    const small = input.nextElementSibling;
+    small.textContent = message;
+    small.style.opacity = 1;
+}
+
+function showSuccess(input) {
+    input.classList.remove('error');
+    input.classList.add('success');
+    input.nextElementSibling.style.opacity = 0;
+    return true;
 }
