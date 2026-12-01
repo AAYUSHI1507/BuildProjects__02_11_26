@@ -39,7 +39,9 @@ body{
 }
 
 .form-group input{
-    padding: 5px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgb(143, 157, 168);
 }
 
 .form-group small{
@@ -62,7 +64,7 @@ body{
 #form-submit{
     background-color: rgb(67, 170, 244);
     color: aliceblue;
-    padding: 5px;
+    padding: 10px;
     border-radius: 5px;
     border: none;
     cursor: pointer;
