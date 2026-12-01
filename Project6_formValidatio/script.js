@@ -102,3 +102,13 @@ function showSuccess(input) {
     input.nextElementSibling.style.opacity = 0;
     return true;
 }
+
+// Live validation: runs as the user types
+usernameInp.addEventListener('input', validateUsername);
+emailInp.addEventListener('input', validateEmail);
+passwordInp.addEventListener('input', () => {
+    validatePassword();
+    // Keep confirm password in sync when the password changes
+    if (confirmPassInp.value !== '') validateConfirmPassword();
+});
+confirmPassInp.addEventListener('input', validateConfirmPassword);
