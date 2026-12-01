@@ -81,6 +81,8 @@ function checkEmailFormat(email) {
     // Email regex that covers most common email formats
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (emailRegex.test(email.value.trim())) {
+        console.log('email in emailformat '+ email);
+        emailInp.classList.add('.form-group .success');
         showSuccess(email);
         return true;
     } else {
@@ -89,7 +91,9 @@ function checkEmailFormat(email) {
     }
 }
 
-function showSuccess(inemail) {
-    inemail.classlist.add('.success');
+function showSuccess(email) {
+    
+    email.classList.add('.form-group .success');
+    console.log('showed email success message');
 
 }
