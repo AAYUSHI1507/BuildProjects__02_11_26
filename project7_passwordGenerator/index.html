@@ -20,11 +20,19 @@
                 <span><i class="far fa-copy"></i></span>
             </div>
 
-            <div class="passwordGenerateParameters">
+            <div class="passwordGenerateParameters form-group">
                 <label for="passwordLength">Password length </label>
                 <input type="range" name="passwordLength" id="passwordLength"
                 min="0" max="50" >
                 <span id="LengthOfPass"></span>
+            </div>
+            <div class="form-group">
+                <label for="includeUpperCase">Include Uppercase</label>
+                <input type="checkbox" name="includeUpperCase" id="includeUpperCase">
+            </div>
+            <div class="form-group">
+                <label for="includeLowerCase">Include Lowercase</label>
+                <input type="checkbox" name="includeLowercase" id="includeLowercase">
             </div>
         </form>
     </div>
