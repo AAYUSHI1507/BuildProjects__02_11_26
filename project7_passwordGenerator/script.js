@@ -15,51 +15,45 @@ function generatePasswordFunction(eve) {
     let incLow = data.includeLowercase || false;
     let incSym = data.includeSymbols || false;
     let incNumb = data.includeNumbers || false;
-    console.log(incUpp);
-    console.log(incLow);
-    console.log(incSym);
-    console.log(incNumb);
 
-    let inputArr = checkRequiredOneCheckbox
+
+    // let inputArr = checkRequiredOneCheckbox
 
     let mainstring = '';
 
 
     if (checkRequiredOneCheckbox([incUpp, incLow, incNumb, incSym])) {
         let upperCaseString = 'ABCDEFCHIJKLMNOPQRSTUVWXYZ';
-        
-        console.log(mainstring);
-        console.log(incUpp);
-        console.log(incLow);
 
         if (incLow == "on") {
             console.log('In low method');
-            
+
             let lowerCaseString = upperCaseString.toLowerCase();
-            mainstring+=lowerCaseString;
-            // console.log('In low method maintstring: '+ mainstring);
-            
+            mainstring += lowerCaseString;
+
         }
         if (incUpp == "on") {
             // let lowerCaseString = upperCaseString.toLowerCase();
-            mainstring+=upperCaseString;
+            mainstring += upperCaseString;
         }
         if (incNumb == "on") {
             let NumbersString = "1234567890";
-            mainstring+=NumbersString;
+            mainstring += NumbersString;
         }
         if (incSym == "on") {
             let sym = "$#@!%^&*+=_-";
-            mainstring+=sym;
+            mainstring += sym;
         }
-        console.log('Mainstring After comb: ' + mainstring);
-    }
-    let finalResult = generateRandomString(passwordLengthInp.value,mainstring);
-    console.log(finalResult);
-    document.getElementById('generatedPasswordResult').value = finalResult;
-    console.log('--end--');
+        
 
-    
+        let finalResult = generateRandomString(passwordLengthInp.value, mainstring);
+        console.log(finalResult);
+        document.getElementById('generatedPasswordResult').value = finalResult;
+        console.log('--end--');
+
+    }
+
+
 }
 
 function checkRequiredOneCheckbox(inputArr) {
@@ -70,7 +64,7 @@ function checkRequiredOneCheckbox(inputArr) {
     return true;
 }
 
-function generateRandomString(passLength,mainString) {
+function generateRandomString(passLength, mainString) {
     let letters = mainString || 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     let mainStr = '';
     let lettersSize = letters.length;
@@ -79,7 +73,7 @@ function generateRandomString(passLength,mainString) {
     for (let i = 0; i < passLength; i++) {
         mainStr += letters[Math.floor(Math.random() * lettersSize)];
     }
-    console.log('generatebtnRandomMethodstring: ' + mainStr + ' :');
+    // console.log('generatebtnRandomMethodstring: ' + mainStr + ' :');
 
     return mainStr;
 }
