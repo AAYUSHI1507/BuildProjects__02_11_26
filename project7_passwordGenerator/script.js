@@ -1,102 +1,108 @@
-let passwordLengthInp = document.getElementById('passwordLength');
-let passGenForm = document.getElementById('passwordGenerate');
+const passwordLengthInp = document.getElementById('passwordLength');
+const passGenForm = document.getElementById('passwordGenerate');
+const resultInp = document.getElementById('generatedPasswordResult');
+const lengthLabel = document.getElementById('LengthOfPass');
+const copyBtn = document.getElementById('copy-btn');
+const strengthFill = document.getElementById('strengthFill');
+const strengthText = document.getElementById('strengthText');
 
-// change for the input range
-passwordLengthInp.addEventListener('input', passwordLengthSetter);
+const CHAR_SETS = {
+    includeUpperCase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    includeLowercase: 'abcdefghijklmnopqrstuvwxyz',
+    includeNumbers: '0123456789',
+    includeSymbols: '$#@!%^&*+=_-',
+};
+
+passwordLengthInp.addEventListener('input', updateLengthLabel);
 passGenForm.addEventListener('submit', generatePasswordFunction);
+copyBtn.addEventListener('click', copyPassword);
+
+function updateLengthLabel() {
+    lengthLabel.textContent = passwordLengthInp.value;
+}
+
+// Cryptographically secure random integer in [0, max)
+function secureRandomInt(max) {
+    const limit = Math.floor(0x100000000 / max) * max; // avoid modulo bias
+    const buf = new Uint32Array(1);
+    do {
+        crypto.getRandomValues(buf);
+    } while (buf[0] >= limit);
+    return buf[0] % max;
+}
 
 function generatePasswordFunction(eve) {
     eve.preventDefault();
-    const formData = new FormData(eve.target);
-    const data = Object.fromEntries(formData.entries());
-    console.log(data);
-    // console.log(data.includeUpperCase);
-    let incUpp = data.includeUpperCase || false;
-    let incLow = data.includeLowercase || false;
-    let incSym = data.includeSymbols || false;
-    let incNumb = data.includeNumbers || false;
 
+    const selectedSets = Object.keys(CHAR_SETS)
+        .filter((name) => passGenForm.elements[name].checked)
+        .map((name) => CHAR_SETS[name]);
 
-    // let inputArr = checkRequiredOneCheckbox
-
-    let mainstring = '';
-
-
-    if (checkRequiredOneCheckbox([incUpp, incLow, incNumb, incSym])) {
-        let upperCaseString = 'ABCDEFCHIJKLMNOPQRSTUVWXYZ';
-
-        if (incLow == "on") {
-            console.log('In low method');
-
-            let lowerCaseString = upperCaseString.toLowerCase();
-            mainstring += lowerCaseString;
-
-        }
-        if (incUpp == "on") {
-            // let lowerCaseString = upperCaseString.toLowerCase();
-            mainstring += upperCaseString;
-        }
-        if (incNumb == "on") {
-            let NumbersString = "1234567890";
-            mainstring += NumbersString;
-        }
-        if (incSym == "on") {
-            let sym = "$#@!%^&*+=_-";
-            mainstring += sym;
-        }
-        
-
-        let finalResult = generateRandomString(passwordLengthInp.value, mainstring);
-        console.log(finalResult);
-        document.getElementById('generatedPasswordResult').value = finalResult;
-        console.log('--end--');
-
+    if (selectedSets.length === 0) {
+        alert('Please select at least one option.');
+        return;
     }
 
+    const length = Math.max(Number(passwordLengthInp.value), selectedSets.length);
+    const allChars = selectedSets.join('');
 
-}
-
-function checkRequiredOneCheckbox(inputArr) {
-    if (inputArr.every((ele) => ele == false) == true) {
-        alert('Please select atleast one option.');
-        return false;
+    // Guarantee at least one character from every selected set
+    const chars = selectedSets.map((set) => set[secureRandomInt(set.length)]);
+    while (chars.length < length) {
+        chars.push(allChars[secureRandomInt(allChars.length)]);
     }
-    return true;
-}
 
-function generateRandomString(passLength, mainString) {
-    let letters = mainString || 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    let mainStr = '';
-    let lettersSize = letters.length;
-    console.log(passLength)
-
-    for (let i = 0; i < passLength; i++) {
-        mainStr += letters[Math.floor(Math.random() * lettersSize)];
+    // Fisher-Yates shuffle so the guaranteed characters aren't always first
+    for (let i = chars.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [chars[i], chars[j]] = [chars[j], chars[i]];
     }
-    // console.log('generatebtnRandomMethodstring: ' + mainStr + ' :');
 
-    return mainStr;
+    resultInp.value = chars.join('');
+    resetCopyIcon();
+    updateStrength(chars.length, allChars.length);
 }
 
+// Estimate strength from entropy: length * log2(pool size)
+function updateStrength(length, poolSize) {
+    const bits = length * Math.log2(poolSize);
+    let level = 'weak';
+    if (bits >= 70) level = 'strong';
+    else if (bits >= 45) level = 'medium';
 
-function passwordLengthSetter(eve, value = 0) {
-    // console.log(eve);
-    let lengthChecker;
+    strengthFill.className = level;
+    strengthText.textContent = level.charAt(0).toUpperCase() + level.slice(1);
+}
+
+async function copyPassword() {
+    const password = resultInp.value;
+    if (!password) {
+        alert('Generate a password first.');
+        return;
+    }
     try {
-        lengthChecker = ((eve != null) ? eve.target.value : eve)
-
-    } catch (error) {
-        lengthChecker = eve;
-        console.log(lengthChecker);
-
+        await navigator.clipboard.writeText(password);
+    } catch (err) {
+        // Fallback for non-secure contexts (e.g. file://)
+        resultInp.select();
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
     }
-
-
-    document.getElementById('LengthOfPass').textContent = lengthChecker;
-    console.log('entered')
-
-
-
+    showCopied();
 }
 
-passwordLengthSetter(passwordLengthInp.value);
+let copyTimer;
+function showCopied() {
+    const icon = copyBtn.querySelector('i');
+    icon.className = 'fa-solid fa-check';
+    copyBtn.title = 'Copied!';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(resetCopyIcon, 1500);
+}
+
+function resetCopyIcon() {
+    copyBtn.querySelector('i').className = 'far fa-copy';
+    copyBtn.title = 'Copy password';
+}
+
+updateLengthLabel();

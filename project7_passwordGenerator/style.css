@@ -73,6 +73,7 @@ form{
     background-color: rgb(222, 224, 227);
     border-radius: 10px;
     padding: 6px;
+    overflow: hidden;
 
 }
 
@@ -80,6 +81,7 @@ form{
     border: none;
     background-color: rgb(222, 224, 227);
     border-radius: inherit;
+    /* overflow: hidden; */
 }
 
 #copy-btn {
@@ -92,11 +94,46 @@ form{
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  border: none;
+  background: transparent;
 }
 
 #copy-btn:hover {
   color: var(--primary-color);
 }
+.strength-container{
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.passwordStrengthBar{
+    flex: 1;
+    height: 8px;
+    background-color: rgb(222, 224, 227);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#strengthFill{
+    height: 100%;
+    width: 0;
+    border-radius: 5px;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+#strengthFill.weak{ width: 33%; background-color: var(--weak-color); }
+#strengthFill.medium{ width: 66%; background-color: var(--medium-color); }
+#strengthFill.strong{ width: 100%; background-color: var(--strong-color); }
+
+#strengthText{
+    font-size: 0.7rem;
+    font-weight: 600;
+    min-width: 50px;
+    text-align: right;
+}
+
 #LengthOfPass{
     background-color: rgb(146, 153, 184);
     color: white;
@@ -142,15 +179,15 @@ input[type='checkbox']{
     border: none;
     cursor: pointer;
     
-    transition: transform 2s;
+    transition: transform 0.15s;
 }
 
 #generatePassword:hover{
-    transform: translateY(4.05);
+    transform: translateY(-2px);
     color: white;
 }
 #generatePassword:active{
-    transform: translateY(-1.06);
+    transform: translateY(1px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     
 }
