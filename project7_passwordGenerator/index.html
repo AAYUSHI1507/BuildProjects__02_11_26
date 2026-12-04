@@ -14,13 +14,13 @@
     <div class="container">
         <h2>Password Generator</h2>
         <form  id="passwordGenerate">
-            <div class="generatedPassword">
+            <div class="generatedPasswordbox form-group">
                 <!-- <span id="Generated-Password-result"></span> -->
-                <input type="text" name="generatedPasswordResult" id="generatedPasswordResult" disabled>
-                <span><i class="far fa-copy"></i></span>
+                <input type="text" name="generatedPasswordResult" id="generatedPasswordResult" readonly>
+                <span><i class="far fa-copy" id="copy-btn"></i></span>
             </div>
 
-            <div class="passwordGenerateParameters form-group">
+            <div class="range-container form-group">
                 <label for="passwordLength">Password length </label>
                 <input type="range" name="passwordLength" id="passwordLength"
                 min="0" max="50" >
@@ -34,8 +34,18 @@
                 <label for="includeLowerCase">Include Lowercase</label>
                 <input type="checkbox" name="includeLowercase" id="includeLowercase">
             </div>
+            <div class="form-group">
+                <label for="includeSymbols">Include Symbols</label>
+                <input type="checkbox" name="includeSymbols" id="includeSymbols">
+            </div>
+            <div class="form-group">
+                <label for="includeNumbers">Include Numbers</label>
+                <input type="checkbox" name="includeNumbers" id="includeNumbers">
+            </div>
+            <button id="generatePassword"><i class="fa-solid fa-user-gear"></i>Generate Password</button>
         </form>
     </div>
+    <div class="passwordStrengthBar"></div>
 
     <script src="./script.js"></script>
     
