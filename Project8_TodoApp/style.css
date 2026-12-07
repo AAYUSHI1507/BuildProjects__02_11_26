@@ -1,0 +1,33 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;min-width: 100vh;
+}
+
+:root{
+    --primary-color: purple;
+}
+
+.todoApp{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding:10px;
+}
+
+.todoApp header{
+    background: purple;
+    color: honeydew;
+    width: 100%;
+    padding: 10px;
+    font-size: small;
+}
