@@ -30,6 +30,7 @@ body{
     border-radius: 10px;
     background-color: var(--secondary-color) ;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    min-height: 350px;
 }
 
 .todoApp header{
@@ -38,7 +39,7 @@ body{
     width: 100%;
     padding: 10px;
     font-size: small;
-    border-radius: 10px ;
+    border-radius: 10px 10px 2px 2px;
     
 }
 
@@ -57,6 +58,7 @@ body{
     width: 85%;
     border-radius: 5px;
     border: none;
+    padding: 10px;
 }
 
 #TodoTaskForm input[type = 'submit']{
@@ -75,4 +77,8 @@ body{
     flex-direction: column;
     justify-content: flex-start;
     gap: 20px;
+}
+.todoList .navigateTaskStatusLink{
+    border-bottom: 1px solid slategray;
+    padding: 10px;
 }
