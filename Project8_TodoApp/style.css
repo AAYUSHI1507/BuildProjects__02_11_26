@@ -14,7 +14,7 @@ body{
 }
 
 :root{
-    --primary-color: rgb(129, 69, 159);
+    --primary-color: blueViolet;
     --secondary-color: rgb(236, 231, 238);
     --tertiary-color: whitesmoke;
 }
@@ -48,7 +48,7 @@ body{
     width: 100%;
     display: flex;
     /* justify-content: space-between; */
-    padding: 5px;
+    padding: 10px;
     gap: 20px;
     
 }
@@ -66,8 +66,10 @@ body{
     width: 20%;
     border-radius: 5px;
     border: none;
-    background-color: purple ;
+    background-color: blueviolet ;
     color: whitesmoke;
+    cursor: pointer;
+    box-shadow: 1px 1px 2px solid black;
 }
 
 .todoList{
@@ -77,8 +79,26 @@ body{
     flex-direction: column;
     justify-content: flex-start;
     gap: 20px;
+    
 }
 .todoList .navigateTaskStatusLink{
     border-bottom: 1px solid slategray;
     padding: 10px;
+    display: flex;
+    gap: 15px;
+
+}
+
+.navigateTaskStatusLink a{
+    text-decoration: none;
+    color: slategray;
+    font-size: 0.8rem;
+}
+
+.navigateTaskStatusLink a:hover{
+    font-weight: 600;
+    color: blueviolet;
+}
+
+#listOfTasks{
 }
