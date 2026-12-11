@@ -109,8 +109,19 @@ body{
 footer{
     display: flex;
     justify-content: space-between;
-    min-width: 95%;
+    min-width: 100%;
     color: slategray;
-    background-color: whitesmoke;
+    background-color: rgb(231, 230, 230);
     padding: 5px;
+    font-size: small;
+}
+
+footer a{
+    text-decoration: none;
+    cursor: pointer;
+    padding-right: 10px;
+}
+
+#noOfItemsLeft{
+    padding-left: 10px;
 }
