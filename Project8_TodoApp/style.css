@@ -37,8 +37,8 @@ body{
     background: var(--primary-color);
     color: honeydew;
     width: 100%;
-    padding: 10px;
-    font-size: small;
+    padding: 20px;
+    font-size: smaller;
     border-radius: 10px 10px 2px 2px;
     
 }
@@ -120,6 +120,10 @@ footer a{
     text-decoration: none;
     cursor: pointer;
     padding-right: 10px;
+    color: slategray;
+}
+footer a:hover{
+    font-weight: bold;
 }
 
 #noOfItemsLeft{
