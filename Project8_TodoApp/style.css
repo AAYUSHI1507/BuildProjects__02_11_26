@@ -30,7 +30,7 @@ body{
     border-radius: 10px;
     background-color: var(--secondary-color) ;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    min-height: 350px;
+    /* min-height: 350px; */
 }
 
 .todoApp header{
@@ -79,7 +79,7 @@ body{
     flex-direction: column;
     justify-content: flex-start;
     gap: 20px;
-    min-height: 100px;
+    min-height: 100%;
     
 }
 .todoList .navigateTaskStatusLink{
@@ -102,6 +102,15 @@ body{
 }
 
 #listOfTasks{
-    height: 100px;
+    min-height: 100px;
 
+}
+
+footer{
+    display: flex;
+    justify-content: space-between;
+    min-width: 95%;
+    color: slategray;
+    background-color: whitesmoke;
+    padding: 5px;
 }
