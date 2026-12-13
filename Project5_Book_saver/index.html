@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Saver</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+
+<body>
+    <!-- Started at 6:44pm 28-11-26 -->
+    <div class="container">
+        <form id="BookmarkAddForm" class="BookMarkAddForm">
+            <h2>Bookmark Saver</h2>
+            <input type="text" name="bookMarkName" id="bookMarkName" placeholder="Bookmark Name" required>
+            <input type="url" name="bookMarkURL" id="bookMarkURL" placeholder="Bookmark URL" required>
+            <button type="submit">Add BookMark</button>
+        </form>
+        <div class="bookmarkListContainer">
+            <ul id="bookmarkListUI">
+                <!-- <li>
+                    <div class="list-item">
+                        <span>Bookmark Name</span>
+                        <span><Button id="removeBtn">Remove</Button></span>
+                        <!-- <span><a href="http://www.google.com" target="_blank" rel="noopener noreferrer">Google kubj</a></span> -->
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+
+</html>

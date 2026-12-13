@@ -1,0 +1,177 @@
+@import url(https://fonts.googleapis.com/css?family=Lato:100,100italic,300,300italic,regular,italic,700,700italic,900,900italic);
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;min-width: 100vh;
+    font-family: 'Lato';
+}
+
+:root{
+    --primary-color: blueViolet;
+    --secondary-color: rgb(236, 231, 238);
+    --tertiary-color: whitesmoke;
+}
+
+.todoApp{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    min-width: 400px;
+    border-radius: 10px;
+    background-color: var(--secondary-color) ;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    /* min-height: 350px; */
+}
+
+.todoApp header{
+    background: var(--primary-color);
+    color: honeydew;
+    width: 100%;
+    padding: 20px;
+    font-size: smaller;
+    border-radius: 10px 10px 2px 2px;
+    
+}
+
+#TodoTaskForm{
+    background-color: rgb(231, 230, 230);
+    width: 100%;
+    display: flex;
+    /* justify-content: space-between; */
+    padding: 10px;
+    gap: 20px;
+    
+}
+
+#TodoTaskForm input[type = 'text']{
+    height: 1.7rem;
+    width: 85%;
+    border-radius: 5px;
+    border: none;
+    padding: 10px;
+}
+
+#TodoTaskForm input[type = 'submit']{
+    height: 1.8rem;
+    width: 20%;
+    border-radius: 5px;
+    border: none;
+    background-color: blueviolet ;
+    color: whitesmoke;
+    cursor: pointer;
+    box-shadow: 1px 1px 2px solid black;
+}
+
+.todoList{
+    background-color: var(--tertiary-color);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+    min-height: 100%;
+    
+}
+.todoList .navigateTaskStatusLink{
+    border-bottom: 1px solid slategray;
+    padding: 10px;
+    display: flex;
+    gap: 15px;
+
+}
+
+.navigateTaskStatusLink a{
+    text-decoration: none;
+    color: slategray;
+    font-size: 0.8rem;
+}
+
+.navigateTaskStatusLink a:hover{
+    font-weight: 600;
+    color: blueviolet;
+}
+
+#listOfTasks{
+    min-height: 100px;
+
+}
+
+#listOfTasks section[hidden]{
+    display: none;
+}
+
+.task-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px;
+    border-bottom: 1px solid #e4e0e8;
+}
+
+.task-item label{
+    flex: 1;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.task-delete{
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: slategray;
+    cursor: pointer;
+}
+
+.task-delete:hover{
+    background: #fef2f2;
+    color: #b42318;
+}
+
+.task-delete:focus-visible{
+    outline: 2px solid blueviolet;
+    outline-offset: 2px;
+}
+
+.task-item.completed label{
+    color: slategray;
+    text-decoration: line-through;
+}
+
+footer{
+    display: flex;
+    justify-content: space-between;
+    min-width: 100%;
+    color: slategray;
+    background-color: rgb(231, 230, 230);
+    padding: 5px;
+    font-size: small;
+}
+
+footer a{
+    text-decoration: none;
+    cursor: pointer;
+    padding-right: 10px;
+    color: slategray;
+}
+footer a:hover{
+    font-weight: bold;
+}
+
+#noOfItemsLeft{
+    padding-left: 10px;
+}

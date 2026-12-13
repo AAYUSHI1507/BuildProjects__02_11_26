@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Password Generator</h2>
+        <form id="passwordGenerate">
+            <div class="generatedPasswordbox form-group">
+                <!-- <span id="Generated-Password-result"></span> -->
+                <input type="text" name="generatedPasswordResult" id="generatedPasswordResult" readonly>
+                <button type="button" id="copy-btn" title="Copy password" aria-label="Copy password"><i
+                        class="far fa-copy"></i></button>
+            </div>
+
+
+
+            <div class="range-container form-group">
+                <label for="passwordLength">Password length </label>
+                <input type="range" name="passwordLength" id="passwordLength" min="4" max="20" value="12">
+                <span id="LengthOfPass"></span>
+            </div>
+            <div class="form-group">
+                <label for="includeUpperCase">Include Uppercase</label>
+                <input type="checkbox" name="includeUpperCase" id="includeUpperCase">
+            </div>
+            <div class="form-group">
+                <label for="includeLowercase">Include Lowercase</label>
+                <input type="checkbox" name="includeLowercase" id="includeLowercase">
+            </div>
+            <div class="form-group">
+                <label for="includeSymbols">Include Symbols</label>
+                <input type="checkbox" name="includeSymbols" id="includeSymbols">
+            </div>
+            <div class="form-group">
+                <label for="includeNumbers">Include Numbers</label>
+                <input type="checkbox" name="includeNumbers" id="includeNumbers">
+            </div>
+            <button type="submit" id="generatePassword"><i class="fa-solid fa-user-gear"></i> Generate Password</button>
+            <div class="strength-container" aria-live="polite">
+                <div class="passwordStrengthBar">
+                    <div id="strengthFill"></div>
+                </div>
+                <span id="strengthText"></span>
+            </div>
+        </form>
+
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

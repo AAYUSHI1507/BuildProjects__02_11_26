@@ -1,0 +1,109 @@
+@import url(https://fonts.googleapis.com/css?family=Lato:100,100italic,300,300italic,regular,italic,700,700italic,900,900italic);
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: rgb(203, 237, 225);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'lato','san-serif';
+}
+
+/* Container */
+.container{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px; 
+    background-color: rgb(241, 247, 245);
+    justify-items: center;
+    min-width: 40%;
+    
+    padding: 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);;
+}
+
+.BookMarkAddForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100%;
+    gap: 10px;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+
+.BookMarkAddForm h2{
+    font-weight: 800;
+    color:rgb(23, 186, 104) ;
+}
+
+.BookMarkAddForm input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.BookMarkAddForm button{
+    width: 100%;
+    padding: 10px;
+    color: white;
+    background-color: rgb(23, 186, 104);
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.BookMarkAddForm button:hover{
+    transform: scaleY(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.BookMarkAddForm button:active{
+    transform: scaleY(1);
+}
+
+/* Savors list */
+.bookmarkListContainer{
+    width: 100%;
+    
+}
+.bookmarkListContainer ul{
+    list-style-type: none;
+}
+#bookmarkListUI li{
+    background-color:rgb(233, 237, 236) ;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 0.2rem;
+    border: 1px solid rgb(141, 157, 172);
+}
+.list-item{
+    display: flex;
+    justify-content: space-between;
+    color:rgb(23, 186, 104) ;
+    margin: 5px;
+    
+}
+
+.list-item a{
+    text-decoration: none;
+    color: rgb(23, 186, 104) ;
+}
+
+.list-item button{
+    background-color: rgb(172, 40, 16);
+    color: white;
+    padding: 4px;
+    border-color: brown;
+    border-radius: 5px;
+    margin-left: 0.4rem;
+}
+
